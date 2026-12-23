@@ -56,7 +56,7 @@ Bambu Lab printer or cloud broker
 ```
 
 The primary external systems are a printer's LAN MQTT broker or Bambu Cloud MQTT and
-HTTP APIs, Prometheus, Grafana, Docker/GHCR, and the optional Unraid deployment template.
+HTTP APIs, Prometheus, Grafana, Docker/GHCR, and the optional Unraid template (kept in the separate `unraid-templates` repo).
 There is no Home Assistant integration (one parser comment only references its behavior),
 and there are no Kubernetes or Helm resources.
 
@@ -110,7 +110,7 @@ Important boundaries:
   encrypted (`connection-overrides.enc.json`) and take precedence over env vars;
   `overrides.set_env` records original values so reset can restore them.
 - `src/bambulab_metrics_exporter/config.py`: Pydantic settings, defaults, and basic
-  validation. Coordinate changes with `.env.example`, Compose, Unraid, wiki docs,
+  validation. Coordinate changes with `.env.example`, Compose, the Unraid template, wiki docs,
   startup validation, and config tests.
 - `src/bambulab_metrics_exporter/startup.py`: mandatory startup connection probes, cloud
   token refresh, OTP recovery, and credential persistence. Do not change failure policy
@@ -214,8 +214,9 @@ Important boundaries:
 - `docker-compose.yml`: cloud-first Compose example, port 9109, `.env` and config mounts,
   and `/health` healthcheck. Note that its transport default differs from the application's
   local default.
-- `unraid-bambulab-metrics-exporter.xml`: supported Unraid template. Coordinate ports,
-  paths, variables, secret masking, and image behavior with Docker changes.
+- The Unraid template lives in the separate `TheBlackBush/unraid-templates` repository
+  (`templates/bambulab-metrics-exporter.xml`) and is published through Community Applications.
+  Ports, paths, variables, secret masking, and image changes need a matching update there.
 - `.github/workflows/ci.yml`: compile, Ruff, strict mypy and full pytest checks on pull
   requests to `main` and `develop`.
 - `.github/workflows/docker-publish.yml`: release-only full checks (including mypy), then
@@ -822,7 +823,7 @@ Evidence at the time this manual was created:
   `print.sn` or configured `BAMBULAB_SERIAL`) is the main identity source because pushall
   omits identity fields. `print.device.type` is a mode bitmask and `print.model_id` an
   opaque job id; never use either for model identity.
-- Docker, Docker Compose, GHCR amd64/arm64 releases, Unraid, Prometheus examples, Grafana
+- Docker, Docker Compose, GHCR amd64/arm64 releases, Prometheus examples, Grafana
   dashboard, and GitHub Wiki publishing are present. Home Assistant and Kubernetes/Helm
   integrations are not present.
 - Full validation observed during initialization: 417 tests passed with 97.25% coverage
