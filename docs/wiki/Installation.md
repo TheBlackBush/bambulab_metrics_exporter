@@ -82,11 +82,11 @@ docker run -d \
 
 ## Option 4: Unraid
 
-A ready-to-import Unraid template is included: `unraid-bambulab-metrics-exporter.xml`
+The template is in Community Applications. Its source is
+[TheBlackBush/unraid-templates](https://github.com/TheBlackBush/unraid-templates).
 
-1. On the **Docker** tab, scroll to **Template repositories**, add
-   `https://github.com/TheBlackBush/bambulab_metrics_exporter` on a new line and click **Save**.
-2. Click **Add Container** and pick **bambulab-metrics-exporter** from the **Template** list.
+1. On the **Apps** tab, search for **bambulab-metrics-exporter** and click **Install**.
+2. Review the template fields.
 3. Fill in **Secret Key** (generate once with `openssl rand -hex 32`) and click **Apply**. All
    other fields are optional.
 4. Open the container's **WebUI**, click **Printer Connection** and connect the printer on the
