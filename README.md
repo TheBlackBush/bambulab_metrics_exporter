@@ -125,7 +125,7 @@ hotend rack on the H2C and H3C.
 - **Diagnostics:** a built-in page builds a sanitized report and opens a prefilled GitHub issue.
 - **Read-only:** never sends control commands to the printer.
 - **Ready to use:** Grafana dashboard, Prometheus alert and recording rules, and an Unraid
-  template.
+  template in Community Applications.
 
 ---
 
@@ -158,8 +158,9 @@ You need a machine that runs Docker, and Prometheus and Grafana to store and cha
 4. Add `<your-server-ip>:9109` as a Prometheus scrape target (keep `bambulab` in the job name)
    and import Grafana dashboard **25033**.
 
-The image is also on Docker Hub as `blackbush/bambulab_metrics_exporter`, and an Unraid template
-is available. Docker Compose, Unraid and environment-variable setup are in the wiki:
+The image is also on Docker Hub as `blackbush/bambulab_metrics_exporter`, and on Unraid it is in
+Community Applications as **bambulab-metrics-exporter**. Docker Compose, Unraid and
+environment-variable setup are in the wiki:
 [Quick Start](https://github.com/TheBlackBush/bambulab_metrics_exporter/wiki/Quick-Start) and
 [Installation](https://github.com/TheBlackBush/bambulab_metrics_exporter/wiki/Installation).
 

@@ -4,6 +4,14 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+### Changed
+- The Unraid template moved to
+  [TheBlackBush/unraid-templates](https://github.com/TheBlackBush/unraid-templates) and is
+  installed from Community Applications. `unraid-bambulab-metrics-exporter.xml` is removed from
+  this repository; a template repository URL pointing at this repository no longer provides it.
+  The Community Applications profile (`ca_profile.xml`) and repository claim
+  (`.unraid/community-apps-claim.json`) are removed as well.
+
 ## [0.5.0] - 2026-11-24
 
 ### Added
